@@ -186,7 +186,7 @@
   },
   "codegenConfig": {
     "name": "RNMyfancymodSpec",
-    "type": "modules",
+    "type": "all",
     "jsSrcsDir": "src",
     "outputDir": {
       "ios": "ios/generated",
@@ -198,6 +198,10 @@
     "includesGeneratedCode": true,
     "windows": {
       "namespace": "myfancymodCodegen",
+      "generators": [
+        "modulesWindows",
+        "componentsWindows"
+      ],
       "outputDirectory": "windows/myfancymod/codegen",
       "separateDataTypes": true
     }

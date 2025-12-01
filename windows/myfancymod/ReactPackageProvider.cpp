@@ -6,6 +6,7 @@
 #endif
 
 #include "myfancymod.h"
+#include "FancyButton.h"
 
 using namespace winrt::Microsoft::ReactNative;
 
@@ -15,6 +16,7 @@ namespace winrt::myfancymod::implementation
 void ReactPackageProvider::CreatePackage(IReactPackageBuilder const &packageBuilder) noexcept
 {
   AddAttributedModules(packageBuilder, true);
+  RegisterFancyButtonNativeComponent(packageBuilder);
 }
 
 } // namespace winrt::myfancymod::implementation
