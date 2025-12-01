@@ -7,7 +7,7 @@ export default function App() {
   return (
     <View style={styles.container}>
       <Text>Result: {result}</Text>
-      <FancyButton />
+      <FancyButton style={{width: 500, height: 200, backgroundColor: '#61dafb'}} />
     </View>
   );
 }
