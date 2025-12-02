@@ -15,7 +15,7 @@ void RegisterFancyButtonNativeComponent(
         builder.SetContentIslandComponentViewInitializer(
           [](const winrt::Microsoft::ReactNative::Composition::ContentIslandComponentView &islandView) noexcept {
             auto userData = winrt::make_self<winrt::myfancymod::implementation::FancyButtonComponentView>();
-            islandView.Connect(userData->CreateXamlElement().ContentIsland());
+            userData->InitializeContentIsland(islandView);
             islandView.UserData(*userData);
           });
       });
@@ -24,15 +24,25 @@ void RegisterFancyButtonNativeComponent(
 
 #ifdef RNW_NEW_ARCH
 
-winrt::Microsoft::UI::Xaml::XamlIsland FancyButtonComponentView::CreateXamlElement() {
+void FancyButtonComponentView::InitializeContentIsland(
+  const winrt::Microsoft::ReactNative::Composition::ContentIslandComponentView &islandView) {
   auto button = winrt::Microsoft::UI::Xaml::Controls::Button();
-  button.Content(winrt::box_value(L"Button!"));
   // Additional event hookup/properties
   m_island = winrt::Microsoft::UI::Xaml::XamlIsland{};
   m_island.Content(button);
-  return m_island;
+  islandView.Connect(m_island.ContentIsland());
+  m_islandView = winrt::make_weak(islandView);
+}
+
+void FancyButtonComponentView::UpdateProps(
+    const winrt::Microsoft::ReactNative::ComponentView &view,
+    const winrt::com_ptr<myfancymodCodegen::FancyButtonProps> &newProps,
+    const winrt::com_ptr<myfancymodCodegen::FancyButtonProps> &oldProps) noexcept {
+  BaseFancyButton::UpdateProps(view, newProps, oldProps);
+  auto button = m_island.Content().as<winrt::Microsoft::UI::Xaml::Controls::Button>();
+  button.Content(winrt::box_value(winrt::to_hstring(newProps->label)));
 }
 
 #endif // #ifdef RNW_NEW_ARCH
 
-} // namespace winrt::testlib::implementation
+} // namespace winrt::myfancymod::implementation

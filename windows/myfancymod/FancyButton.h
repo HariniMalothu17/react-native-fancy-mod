@@ -24,12 +24,19 @@ void RegisterFancyButtonNativeComponent(
 struct FancyButtonComponentView : winrt::implements<FancyButtonComponentView, winrt::IInspectable>,
   myfancymodCodegen::BaseFancyButton<FancyButtonComponentView> {
 
-  winrt::Microsoft::UI::Xaml::XamlIsland CreateXamlElement();
+  void InitializeContentIsland(
+    const winrt::Microsoft::ReactNative::Composition::ContentIslandComponentView &islandView);
+
+  void UpdateProps(
+    const winrt::Microsoft::ReactNative::ComponentView &/*view*/,
+    const winrt::com_ptr<myfancymodCodegen::FancyButtonProps> &newProps,
+    const winrt::com_ptr<myfancymodCodegen::FancyButtonProps> &oldProps) noexcept override;
 
  private:
+  winrt::weak_ref<winrt::Microsoft::ReactNative::Composition::ContentIslandComponentView> m_islandView;
   winrt::Microsoft::UI::Xaml::XamlIsland m_island{nullptr};
 };
 
 #endif // #ifdef RNW_NEW_ARCH
 
-} // namespace winrt::testlib::implementation
+} // namespace winrt::myfancymod::implementation

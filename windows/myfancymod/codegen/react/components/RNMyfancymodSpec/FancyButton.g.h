@@ -25,13 +25,16 @@ struct FancyButtonProps : winrt::implements<FancyButtonProps, winrt::Microsoft::
   {
      if (cloneFrom) {
        auto cloneFromProps = cloneFrom.as<FancyButtonProps>();
-  
+       label = cloneFromProps->label;  
      }
   }
 
   void SetProp(uint32_t hash, winrt::hstring propName, winrt::Microsoft::ReactNative::IJSValueReader value) noexcept {
     winrt::Microsoft::ReactNative::ReadProp(hash, propName, value, *this);
   }
+
+  REACT_FIELD(label)
+  std::string label;
 
   const winrt::Microsoft::ReactNative::ViewProps ViewProps;
 };
