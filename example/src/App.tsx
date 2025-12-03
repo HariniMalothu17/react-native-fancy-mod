@@ -22,11 +22,10 @@ export default class App extends React.Component {
 
     return (
       <View style={styles.container}>
-        <Pressable onPress={this.handlePress}>
-          <Text>Result: {result}</Text>
-        </Pressable>
+        <Text>Result: {result}</Text>
         <FancyButton
           label={this.labels[currentIndex]}
+          onFancyPress={this.handlePress}
         />
       </View>
     );

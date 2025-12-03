@@ -64,6 +64,13 @@ void FancyButtonComponentView::InitializeContentIsland(
     RefreshSize();
   });
 
+  button.Click([this](auto const& /*sender*/, auto const& /*args*/) {
+    if (auto eventEmitter = this->EventEmitter()) {
+      myfancymodCodegen::FancyButton_OnFancyPress dummy{};
+      eventEmitter->onFancyPress(dummy);
+    }
+  });
+
   m_island = winrt::Microsoft::UI::Xaml::XamlIsland{};
   m_island.Content(button);
   islandView.Connect(m_island.ContentIsland());

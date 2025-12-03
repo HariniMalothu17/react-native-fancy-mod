@@ -39,9 +39,21 @@ struct FancyButtonProps : winrt::implements<FancyButtonProps, winrt::Microsoft::
   const winrt::Microsoft::ReactNative::ViewProps ViewProps;
 };
 
+REACT_STRUCT(FancyButton_OnFancyPress)
+struct FancyButton_OnFancyPress {
+};
+
 struct FancyButtonEventEmitter {
   FancyButtonEventEmitter(const winrt::Microsoft::ReactNative::EventEmitter &eventEmitter)
       : m_eventEmitter(eventEmitter) {}
+
+  using OnFancyPress = FancyButton_OnFancyPress;
+
+  void onFancyPress(OnFancyPress &value) const {
+    m_eventEmitter.DispatchEvent(L"fancyPress", [value](const winrt::Microsoft::ReactNative::IJSValueWriter writer) {
+      winrt::Microsoft::ReactNative::WriteValue(writer, value);
+    });
+  }
 
  private:
   winrt::Microsoft::ReactNative::EventEmitter m_eventEmitter{nullptr};
