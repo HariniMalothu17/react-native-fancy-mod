@@ -17,7 +17,7 @@
 namespace winrt::myfancymod::implementation {
 
 void RegisterFancyButtonNativeComponent(
-    winrt::Microsoft::ReactNative::IReactPackageBuilder const &packageBuilder) noexcept;
+  winrt::Microsoft::ReactNative::IReactPackageBuilder const &packageBuilder) noexcept;
 
 #ifdef RNW_NEW_ARCH
 
@@ -28,8 +28,7 @@ struct FancyButtonStateData : winrt::implements<FancyButtonStateData, winrt::IIn
 };
 
 struct FancyButtonComponentView : winrt::implements<FancyButtonComponentView, winrt::IInspectable>,
-  myfancymodCodegen::BaseFancyButton<FancyButtonComponentView> {
-
+                                  myfancymodCodegen::BaseFancyButton<FancyButtonComponentView> {
   void InitializeContentIsland(
     const winrt::Microsoft::ReactNative::Composition::ContentIslandComponentView &islandView);
 
@@ -42,12 +41,12 @@ struct FancyButtonComponentView : winrt::implements<FancyButtonComponentView, wi
     const winrt::Microsoft::ReactNative::ComponentView &/*view*/,
     const winrt::Microsoft::ReactNative::IComponentState &newState) noexcept override;
 
- private:
+private:
   void RefreshSize();
 
-  winrt::Microsoft::ReactNative::IComponentState m_state{ nullptr };
   winrt::weak_ref<winrt::Microsoft::ReactNative::Composition::ContentIslandComponentView> m_islandView;
   winrt::Microsoft::UI::Xaml::XamlIsland m_island{nullptr};
+  winrt::Microsoft::ReactNative::IComponentState m_state{ nullptr };
 };
 
 #endif // #ifdef RNW_NEW_ARCH
