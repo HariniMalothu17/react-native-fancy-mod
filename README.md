@@ -1,6 +1,15 @@
 # myfancymod
 
-myfancymod
+It exposes `FancyButton` as XAML button which can be used thus:
+
+``` js
+  <FancyButton label="Hello, World" />
+```
+
+The `//example` app shows the button in action.
+
+**Note**: The XAML toolbar might obscure the button while debugging, so make sure it’s turned off.  Uncheck
+_Visual Studio -> Tools -> Options -> Debugging -> XAML Hot Reload -> Common -> Enable in-app toolbar_
 
 ## Installation
 

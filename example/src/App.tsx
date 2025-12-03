@@ -5,7 +5,7 @@ import { multiply, FancyButton } from 'myfancymod';
 const result = multiply(3, 7);
 
 export default class App extends React.Component {
-  labels = ['Dog', 'Cat', 'Rat'];
+  labels = ['Roses Are Red', 'Violets Are Blue', 'Dunno what to do!'];
 
   state = {
     currentIndex: 0
@@ -27,7 +27,6 @@ export default class App extends React.Component {
         </Pressable>
         <FancyButton
           label={this.labels[currentIndex]}
-          style={{width: 500, height: 200, backgroundColor: '#61dafb'}}
         />
       </View>
     );

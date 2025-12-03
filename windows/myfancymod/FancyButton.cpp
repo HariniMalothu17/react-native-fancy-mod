@@ -1,6 +1,7 @@
 #include "pch.h"
 
 #include "FancyButton.h"
+#include <limits>
 
 namespace winrt::myfancymod::implementation {
 
@@ -18,6 +19,37 @@ void RegisterFancyButtonNativeComponent(
             userData->InitializeContentIsland(islandView);
             islandView.UserData(*userData);
           });
+        // Set up initial state with zero size
+        builder.as<winrt::Microsoft::ReactNative::IReactViewComponentBuilder>().SetInitialStateDataFactory(
+          [](const winrt::Microsoft::ReactNative::IComponentProps& /*props*/) noexcept {
+            return winrt::make<FancyButtonStateData>(winrt::Windows::Foundation::Size{ 0, 0 });
+          });
+
+        // Register the measure function - reads from state
+        builder.as<winrt::Microsoft::ReactNative::IReactViewComponentBuilder>().SetMeasureContentHandler(
+          [](winrt::Microsoft::ReactNative::ShadowNode const& shadowNode,
+             winrt::Microsoft::ReactNative::LayoutContext const& ,
+             winrt::Microsoft::ReactNative::LayoutConstraints const&) noexcept {
+
+            auto currentState = winrt::get_self<FancyButtonStateData>(shadowNode.StateData());
+
+            if (currentState && currentState->desiredSize.Width > 0) {
+              // Return the measured size from state
+              return currentState->desiredSize;
+            }
+
+            // Return a default size if we don't have a measurement yet
+            return winrt::Windows::Foundation::Size{ 100, 100 };
+          });
+
+        // Handle state updates
+        builder.as<winrt::Microsoft::ReactNative::IReactViewComponentBuilder>().SetUpdateStateHandler(
+          [](const winrt::Microsoft::ReactNative::ComponentView& view,
+             const winrt::Microsoft::ReactNative::IComponentState& newState) {
+            auto islandView = view.as<winrt::Microsoft::ReactNative::Composition::ContentIslandComponentView>();
+            auto userData = islandView.UserData().as<winrt::myfancymod::implementation::FancyButtonComponentView>();
+            userData->UpdateState(view, newState);
+          });
       });
 #endif
 }
@@ -27,7 +59,13 @@ void RegisterFancyButtonNativeComponent(
 void FancyButtonComponentView::InitializeContentIsland(
   const winrt::Microsoft::ReactNative::Composition::ContentIslandComponentView &islandView) {
   auto button = winrt::Microsoft::UI::Xaml::Controls::Button();
+
   // Additional event hookup/properties
+  // Listen for size changes on the button
+  button.SizeChanged([this](auto const& /*sender*/, auto const& /*args*/) {
+    RefreshSize();
+  });
+
   m_island = winrt::Microsoft::UI::Xaml::XamlIsland{};
   m_island.Content(button);
   islandView.Connect(m_island.ContentIsland());
@@ -41,8 +79,34 @@ void FancyButtonComponentView::UpdateProps(
   BaseFancyButton::UpdateProps(view, newProps, oldProps);
   auto button = m_island.Content().as<winrt::Microsoft::UI::Xaml::Controls::Button>();
   button.Content(winrt::box_value(winrt::to_hstring(newProps->label)));
+  RefreshSize();
 }
 
+// Measure button with new content and update state if needed.
+void FancyButtonComponentView::RefreshSize() {
+  auto button = m_island.Content().as<winrt::Microsoft::UI::Xaml::Controls::Button>();
+  button.Measure(winrt::Windows::Foundation::Size{
+      std::numeric_limits<float>::infinity(),
+      std::numeric_limits<float>::infinity()
+    });
+
+  auto desiredSize = button.DesiredSize();
+
+  if (m_state) {
+    auto currentState = winrt::get_self<FancyButtonStateData>(m_state.Data());
+    if (desiredSize != currentState->desiredSize) {
+      m_state.UpdateStateWithMutation([desiredSize](winrt::Windows::Foundation::IInspectable /*data*/) {
+        return winrt::make<FancyButtonStateData>(desiredSize);
+      });
+    }
+  }
+}
+
+void FancyButtonComponentView::UpdateState(
+  const winrt::Microsoft::ReactNative::ComponentView& /*view*/,
+  const winrt::Microsoft::ReactNative::IComponentState& newState) noexcept {
+  m_state = newState;
+}
 #endif // #ifdef RNW_NEW_ARCH
 
 } // namespace winrt::myfancymod::implementation

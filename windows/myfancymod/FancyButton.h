@@ -21,6 +21,12 @@ void RegisterFancyButtonNativeComponent(
 
 #ifdef RNW_NEW_ARCH
 
+// State to store the measured size
+struct FancyButtonStateData : winrt::implements<FancyButtonStateData, winrt::IInspectable> {
+  FancyButtonStateData(winrt::Windows::Foundation::Size ds) : desiredSize(ds) {}
+  winrt::Windows::Foundation::Size desiredSize;
+};
+
 struct FancyButtonComponentView : winrt::implements<FancyButtonComponentView, winrt::IInspectable>,
   myfancymodCodegen::BaseFancyButton<FancyButtonComponentView> {
 
@@ -32,7 +38,14 @@ struct FancyButtonComponentView : winrt::implements<FancyButtonComponentView, wi
     const winrt::com_ptr<myfancymodCodegen::FancyButtonProps> &newProps,
     const winrt::com_ptr<myfancymodCodegen::FancyButtonProps> &oldProps) noexcept override;
 
+  void UpdateState(
+    const winrt::Microsoft::ReactNative::ComponentView &/*view*/,
+    const winrt::Microsoft::ReactNative::IComponentState &newState) noexcept override;
+
  private:
+  void RefreshSize();
+
+  winrt::Microsoft::ReactNative::IComponentState m_state{ nullptr };
   winrt::weak_ref<winrt::Microsoft::ReactNative::Composition::ContentIslandComponentView> m_islandView;
   winrt::Microsoft::UI::Xaml::XamlIsland m_island{nullptr};
 };
