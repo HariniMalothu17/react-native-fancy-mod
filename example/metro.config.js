@@ -1,6 +1,6 @@
 const { getDefaultConfig, mergeConfig } = require('@react-native/metro-config');
 const fs = require('fs');
-const path = require('node:path');
+const path = require('path');
 const escape = require('escape-string-regexp');
 const pack = require('../package.json');
 
@@ -8,49 +8,76 @@ const root = path.resolve(__dirname, '..');
 const modules = Object.keys({ ...pack.peerDependencies });
 
 const rnwPath = fs.realpathSync(
-  path.resolve(require.resolve('react-native-windows/package.json'), '..'),
+  path.resolve(require.resolve('react-native-windows/package.json'), '..')
 );
 
-//
+// Create blockList patterns for ROOT node_modules only
+const blockListPatterns = modules.map((m) => {
+  const modulePath = path.join(root, 'node_modules', m);
+  const escapedPath = escape(modulePath).replace(/\\\\/g, '[\\\\/]');
+  const pattern = `^${escapedPath}[\\\\/].*$`;
+  return new RegExp(pattern);
+});
+
+const defaultConfig = getDefaultConfig(__dirname);
 
 /**
  * Metro configuration
- * https://facebook.github.io/metro/docs/configuration
- *
- * @type {import('metro-config').MetroConfig}
  */
 const config = {
-  watchFolders: [root,
-    //
-  ],
+  watchFolders: [root],
 
-  // We need to make sure that only one version is loaded for peerDependencies
-  // So we block them at the root, and alias them to the versions in example's node_modules
   resolver: {
-    blocklist: 
-      modules.map(
-        (m) =>
-          new RegExp(`^${escape(path.join(root, 'node_modules', m))}\\/.*$`)
-      ).concat([
-        // This stops "npx @react-native-community/cli run-windows" from causing the metro server to crash if its already running
-        new RegExp(
-          `${path.resolve(__dirname, 'windows').replace(/[/\\]/g, '/')}.*`,
-        ),
-        // This prevents "npx @react-native-community/cli run-windows" from hitting: EBUSY: resource busy or locked, open msbuild.ProjectImports.zip or other files produced by msbuild
-        new RegExp(`${rnwPath}/build/.*`),
-        new RegExp(`${rnwPath}/target/.*`),
-        /.*\.ProjectImports\.zip/,
-      ])
-    ,
+    platforms: [... defaultConfig.resolver.platforms, 'windows'],
+    sourceExts: [...defaultConfig.resolver.sourceExts],
+
+    blockList: blockListPatterns.concat([
+      new RegExp(
+        `${path.resolve(__dirname, 'windows').replace(/[/\\]/g, '/')}.*`
+      ),
+      new RegExp(`${rnwPath.replace(/\\/g, '/')}/build/.*`),
+      new RegExp(`${rnwPath.replace(/\\/g, '/')}/target/.*`),
+      /.*\.ProjectImports\.zip/,
+    ]),
 
     extraNodeModules: modules.reduce((acc, name) => {
       acc[name] = path.join(__dirname, 'node_modules', name);
       return acc;
+    }, {}),
+
+    resolveRequest: (context, moduleName, platform) => {
+      // Only apply redirects for Windows platform
+      if (platform === 'windows') {
+        // Redirect bare 'react-native' to 'react-native-windows'
+        if (moduleName === 'react-native') {
+          return context.resolveRequest(
+            { ...context, resolveRequest: undefined },
+            'react-native-windows',
+            platform
+          );
+        }
+
+        // Redirect react-native/* paths to react-native-windows/*
+        if (moduleName.startsWith('react-native/')) {
+          const redirected = moduleName.replace('react-native/', 'react-native-windows/');
+          try {
+            return context.resolveRequest(
+              { ...context, resolveRequest: undefined },
+              redirected,
+              platform
+            );
+          } catch (e) {
+            // Fall through to default resolution
+          }
+        }
+      }
+
+      return context.resolveRequest(
+        { ...context, resolveRequest:  undefined },
+        moduleName,
+        platform
+      );
     },
-    {
-      //
-    }
-    ),
   },
 
   transformer: {
@@ -63,4 +90,4 @@ const config = {
   },
 };
 
-module.exports = mergeConfig(getDefaultConfig(__dirname), config);
+module.exports = mergeConfig(defaultConfig, config);
