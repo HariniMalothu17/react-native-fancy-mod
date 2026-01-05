@@ -16,17 +16,17 @@
       },
       "Microsoft.ReactNative": {
         "type": "Direct",
-        "requested": "[0.0.0-canary.1022, )",
-        "resolved": "0.0.0-canary.1022",
-        "contentHash": "ANCIckyk4koJCdsEacEyaW4iZFdHAGaXBm/DEqpnOwnSayG/Wac/DhN/mOP9mVWCTETA0Fw48zdvnbxQE8U2sQ=="
+        "requested": "[0.0.0-canary.1020, )",
+        "resolved": "0.0.0-canary.1020",
+        "contentHash": "anHqiW5GijBs4VPHwIwRzCXx6ZtjKC6HgFtb0mBWmqr4MSFOc3YMYC6388YnmYcmrR1+GehJDbEYEnOU1cbCnw=="
       },
       "Microsoft.ReactNative.Cxx": {
         "type": "Direct",
-        "requested": "[0.0.0-canary.1022, )",
-        "resolved": "0.0.0-canary.1022",
-        "contentHash": "IowJwo/RRCKcduQA0G3+1wDVY0vOmihKhok1NKT69nb24DmA0T7vtOQKJCJAOrlKlTWaT2Sz7xE/8X6wJJAslQ==",
+        "requested": "[0.0.0-canary.1020, )",
+        "resolved": "0.0.0-canary.1020",
+        "contentHash": "8QcRSdUcn8HGWAqcmP8MbES0+jEWi/Rvs6bKsKaqDS3Us+WrPxEcDjAl3AkoWp10r04k7cnRUF9/m3bVfni0Sw==",
         "dependencies": {
-          "Microsoft.ReactNative": "0.0.0-canary.1022"
+          "Microsoft.ReactNative": "0.0.0-canary.1020"
         }
       },
       "Microsoft.VCRTForwarders.140": {
@@ -155,8 +155,8 @@
       "myfancymod": {
         "type": "Project",
         "dependencies": {
-          "Microsoft.ReactNative": "[0.0.0-canary.1022, )",
-          "Microsoft.ReactNative.Cxx": "[0.0.0-canary.1022, )",
+          "Microsoft.ReactNative": "[0.0.0-canary.1020, )",
+          "Microsoft.ReactNative.Cxx": "[0.0.0-canary.1020, )",
           "Microsoft.VCRTForwarders.140": "[1.0.2-rc, )",
           "Microsoft.WindowsAppSDK": "[1.8.251106002, )",
           "boost": "[1.83.0, )"
@@ -166,9 +166,9 @@
     "native,Version=v0.0/win": {
       "Microsoft.ReactNative": {
         "type": "Direct",
-        "requested": "[0.0.0-canary.1022, )",
-        "resolved": "0.0.0-canary.1022",
-        "contentHash": "ANCIckyk4koJCdsEacEyaW4iZFdHAGaXBm/DEqpnOwnSayG/Wac/DhN/mOP9mVWCTETA0Fw48zdvnbxQE8U2sQ=="
+        "requested": "[0.0.0-canary.1020, )",
+        "resolved": "0.0.0-canary.1020",
+        "contentHash": "anHqiW5GijBs4VPHwIwRzCXx6ZtjKC6HgFtb0mBWmqr4MSFOc3YMYC6388YnmYcmrR1+GehJDbEYEnOU1cbCnw=="
       },
       "Microsoft.VCRTForwarders.140": {
         "type": "Direct",
@@ -194,9 +194,9 @@
     "native,Version=v0.0/win-arm64": {
       "Microsoft.ReactNative": {
         "type": "Direct",
-        "requested": "[0.0.0-canary.1022, )",
-        "resolved": "0.0.0-canary.1022",
-        "contentHash": "ANCIckyk4koJCdsEacEyaW4iZFdHAGaXBm/DEqpnOwnSayG/Wac/DhN/mOP9mVWCTETA0Fw48zdvnbxQE8U2sQ=="
+        "requested": "[0.0.0-canary.1020, )",
+        "resolved": "0.0.0-canary.1020",
+        "contentHash": "anHqiW5GijBs4VPHwIwRzCXx6ZtjKC6HgFtb0mBWmqr4MSFOc3YMYC6388YnmYcmrR1+GehJDbEYEnOU1cbCnw=="
       },
       "Microsoft.VCRTForwarders.140": {
         "type": "Direct",
@@ -222,9 +222,9 @@
     "native,Version=v0.0/win-x64": {
       "Microsoft.ReactNative": {
         "type": "Direct",
-        "requested": "[0.0.0-canary.1022, )",
-        "resolved": "0.0.0-canary.1022",
-        "contentHash": "ANCIckyk4koJCdsEacEyaW4iZFdHAGaXBm/DEqpnOwnSayG/Wac/DhN/mOP9mVWCTETA0Fw48zdvnbxQE8U2sQ=="
+        "requested": "[0.0.0-canary.1020, )",
+        "resolved": "0.0.0-canary.1020",
+        "contentHash": "anHqiW5GijBs4VPHwIwRzCXx6ZtjKC6HgFtb0mBWmqr4MSFOc3YMYC6388YnmYcmrR1+GehJDbEYEnOU1cbCnw=="
       },
       "Microsoft.VCRTForwarders.140": {
         "type": "Direct",
@@ -250,9 +250,9 @@
     "native,Version=v0.0/win-x86": {
       "Microsoft.ReactNative": {
         "type": "Direct",
-        "requested": "[0.0.0-canary.1022, )",
-        "resolved": "0.0.0-canary.1022",
-        "contentHash": "ANCIckyk4koJCdsEacEyaW4iZFdHAGaXBm/DEqpnOwnSayG/Wac/DhN/mOP9mVWCTETA0Fw48zdvnbxQE8U2sQ=="
+        "requested": "[0.0.0-canary.1020, )",
+        "resolved": "0.0.0-canary.1020",
+        "contentHash": "anHqiW5GijBs4VPHwIwRzCXx6ZtjKC6HgFtb0mBWmqr4MSFOc3YMYC6388YnmYcmrR1+GehJDbEYEnOU1cbCnw=="
       },
       "Microsoft.VCRTForwarders.140": {
         "type": "Direct",

@@ -9907,7 +9907,7 @@ __metadata:
     react-native: 0.81.5
     react-native-builder-bob: ^0.38.3
     react-native-safe-area-context: ^5.5.2
-    react-native-windows: 0.0.0-canary.1022
+    react-native-windows: 0.0.0-canary.1020
   languageName: unknown
   linkType: soft
 
@@ -9932,7 +9932,7 @@ __metadata:
     react: 19.1.0
     react-native: 0.81.5
     react-native-builder-bob: ^0.38.3
-    react-native-windows: 0.0.0-canary.1022
+    react-native-windows: 0.0.0-canary.1020
     release-it: ^17.10.0
     turbo: ^1.10.7
     typescript: ^5.2.2
@@ -11109,9 +11109,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-native-windows@npm:0.0.0-canary.1022":
-  version: 0.0.0-canary.1022
-  resolution: "react-native-windows@npm:0.0.0-canary.1022"
+"react-native-windows@npm:0.0.0-canary.1020":
+  version: 0.0.0-canary.1020
+  resolution: "react-native-windows@npm:0.0.0-canary.1020"
   dependencies:
     "@babel/runtime": ^7.0.0
     "@jest/create-cache-key-function": ^29.7.0
@@ -11162,7 +11162,7 @@ __metadata:
     "@types/react": ^19.1.0
     react: ^19.1.0
     react-native: 0.82.0-nightly-20250806-5936f29d6
-  checksum: e594c71ce8ea1846647799fc746a7406d32899ac87c13c84328b20409a311feb108e50ef88cdade4b608e8b670e18f196e3732e5a791908aa52b46657dbf88bb
+  checksum: 69c5fab3aec23a0a8c9e52ce08a5b341dc1bc902b6e4507a610fe9a34b6f9ce15bb01a22b6d0efdd05ea3fff25df6714cd123bf8e125e94737ffe3efac12e772
   languageName: node
   linkType: hard
 
